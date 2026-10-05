@@ -1,5 +1,7 @@
 # MAP-Elites – nicht die eine beste Lösung, sondern die beste je Verhalten (Streamlit-Demo)
 
+**[→ Demo live ausprobieren](https://sebastianhanisch-map-elites-demo.streamlit.app/)**
+
 ---
 
 Interaktive Demo zu **MAP-Elites und Qualität-Vielfalt-Kennzahlen**. **Fünftes Stück der Konzepte-Linie „Novelty Search und Quality-Diversity“** im Portfolio von
