@@ -17,7 +17,7 @@ def fmt_med(x):
 N = 24                                       # Kantenlänge des Labyrinths in Zellen (Rand ist Wand)
 START = (3.5, 3.5)                           # Mitte der Startzelle (3, 3)
 GOAL = (3.5, 20.5)                           # Mitte der Zielzelle (3, 20)
-SUCCESS_RADIUS = 2.0                         # Erfolg: Endposition höchstens so weit vom Ziel
+SUCCESS_RADIUS = 2.0                         # Erfolg: Endposition näher als das am Ziel
 START_HEADING = 0.7853981633974483           # Anfangsrichtung π/4
 STEPS = 140                                  # Länge der Steuerfolge
 TURN_MAX = 0.6                               # Drehung je Schritt (rad), Gen ∈ [−1, 1]
@@ -79,7 +79,7 @@ PRESETS = {
 # Zahlen aus der vorgerechneten Studie; tests/test_claims.py rechnet jede nach
 PRESET_HELP = {
     "Falle: MAP-Elites gegen Novelty": "Stufe 3, Zellgröße 2: MAP-Elites und Novelty belegen beide alle 144 Zellen und lösen 20 von 20 Läufen; der QD-Score liegt bei MAP-Elites mit 102.96 um 20 % über dem der Novelty-Suche (86.01), die beste Direktheit bei 0.993 gegen 0.946.",
-    "Feine Zellen": "Zellgröße 1 (465 Zellen): MAP-Elites belegt im Mittel 465.0 von 465 Zellen, braucht auf Stufe 3 aber im Median 3 075.5 Evaluationen bis zum Ziel (mit Zellgröße 1 wählt es die Eltern aus bis zu 465 Zellen), Novelty 988.5.",
+    "Feine Zellen": "Zellgröße 1 (465 Zellen): MAP-Elites belegt im Mittel 464.8 von 465 Zellen, braucht auf Stufe 3 aber im Median 3 075.5 Evaluationen bis zum Ziel (mit Zellgröße 1 wählt es die Eltern aus bis zu 465 Zellen), Novelty 988.5.",
     "Grobe Zellen": "Zellgröße 4 (36 Zellen): MAP-Elites erreicht das Ziel auf Stufe 3 im Median nach 870.5 Evaluationen, schneller als mit feineren Zellen; der QD-Score (28.31) ist klein, weil es nur 36 Zellen gibt.",
     "Schlangenlinie": "Stufe 4, Zellgröße 2: MAP-Elites belegt im Mittel 85.9 von 144 Zellen, Novelty 90.8; der QD-Score ist trotzdem höher (59.29 gegen 51.60). Keines der beiden löst das Ziel mit 140 Schritten (0 von 20).",
 }

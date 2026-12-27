@@ -18,6 +18,16 @@ def test_directness_of_a_straight_slow_ride_is_one():
     assert S.directness(track)[0] == pytest.approx(1.0)
 
 
+def test_blocked_steps_do_not_lower_the_directness():
+    """Geradeaus mit Volltempo auf Stufe 3: der Roboter steht bald vor der Wand, ein blockierter Schritt verlängert den Weg nicht, die Direktheit bleibt 1."""
+    g = np.zeros((1, C.STEPS, 2))
+    g[:, :, 1] = 1.0
+    _, track = R.simulate(g, M.make_maze(3), trajectories=True)
+    moved = int((np.linalg.norm(np.diff(track[0], axis=0), axis=1) > 0).sum())
+    assert moved == 17 < C.STEPS
+    assert S.directness(track)[0] == pytest.approx(1.0)
+
+
 def test_directness_of_standing_still_is_zero():
     _, track = R.simulate(np.zeros((1, C.STEPS, 2)), FREE, trajectories=True)
     assert S.directness(track)[0] == 0.0

@@ -107,12 +107,13 @@ def test_map_elites_is_not_faster_than_novelty_to_the_goal_on_level_three():
 
 
 def test_preset_help_quotes_the_study():
-    """PRESET_HELP: Falle (144 von 144 beide, 20 von 20, QD-Score 102.96 gegen 86.01 = 20 %, beste Direktheit 0.993 gegen 0.946), Feine Zellen (465.0 von 465, Median 3 075.5 gegen 988.5), Grobe Zellen (Median 870.5, QD 28.31),
+    """PRESET_HELP: Falle (144 von 144 beide, 20 von 20, QD-Score 102.96 gegen 86.01 = 20 %, beste Direktheit 0.993 gegen 0.946), Feine Zellen (464.8 von 465, Median 3 075.5 gegen 988.5), Grobe Zellen (Median 870.5, QD 28.31),
     Schlangenlinie (85.9 gegen 90.8 Zellen, QD 59.29 gegen 51.60, 0 von 20)."""
     assert mean("l3", "me2", "coverage", 2) == 144.0 and mean("l3", "novelty", "coverage", 2) == 144.0 and succ("l3", "me2") == succ("l3", "novelty") == 20
     assert round(mean("l3", "me2", "qd", 2), 2) == 102.96 and round(mean("l3", "novelty", "qd", 2), 2) == 86.01 and round(100 * (mean("l3", "me2", "qd", 2) / mean("l3", "novelty", "qd", 2) - 1)) == 20
     assert round(float(np.mean(cell("l3", "me2")["best_quality"])), 3) == 0.993 and round(float(np.mean(cell("l3", "novelty")["best_quality"])), 3) == 0.946
     assert round(mean("l3", "me1", "coverage", 1), 1) == 464.8
+    assert f"MAP-Elites belegt im Mittel {mean('l3', 'me1', 'coverage', 1):.1f} von 465 Zellen" in C.PRESET_HELP["Feine Zellen"]
     assert round(mean("l3", "me2", "coverage", 1), 1) == 465.0
     assert E.median_solved(runs("l3", "me4")) == 870.5 and round(mean("l3", "me4", "qd", 4), 2) == 28.31
     assert round(mean("l4", "me2", "coverage", 2), 1) == 85.9 and round(mean("l4", "novelty", "coverage", 2), 1) == 90.8 and round(mean("l4", "me2", "qd", 2), 2) == 59.29 and round(mean("l4", "novelty", "qd", 2), 2) == 51.60

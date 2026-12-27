@@ -19,9 +19,9 @@ Was gewinnt man mit einem Archiv der besten Fahrt je Ort, und was verliert man b
 ## Modell und Methodik
 
 - **Labyrinth, Roboter** (`me_maze.py`, `me_robot.py`): unverändert aus Stück 1 bis 4. 24 × 24 Zellen, Start (3.5, 3.5), Ziel (3.5, 20.5); Stufe 3 eine Querwand mit Öffnung rechts (Falle 9 Zellen vor dem Ziel), Stufe 4 drei Wände. Feste Steuerfolge aus 140 Befehlen
-  (im Langlauf 300), kein Sensor; Verhalten = Endposition. **Erfolg:** eine Fahrt endet höchstens 2 Zellen vom Ziel.
+  (im Langlauf 300), kein Sensor; Verhalten = Endposition. **Erfolg:** eine Fahrt endet weniger als 2 Zellen vom Ziel.
 - **Archiv** (`me_search.py`): die Endposition wird in Blöcke der Kantenlänge **b = 1, 2 oder 4** Zellen eingeteilt (Archivzellen mit freier Fläche: 465 / 144 / 36 auf Stufe 3, 427 / 144 / 36 auf Stufe 4). **Qualität = Direktheit:** Luftlinie von Start zu Ende geteilt durch die
-  gefahrene Weglänge, 0 bis 1 (1 = geradeaus gefahren, nie hängengeblieben, kein Umweg; 0, wenn der Roboter nicht gefahren ist).
+  gefahrene Weglänge, 0 bis 1 (1 = gefahrener Weg so lang wie die Luftlinie, kein Umweg; ein an der Wand blockierter Schritt verlängert den Weg nicht, Stehenbleiben senkt die Direktheit also nicht; 0, wenn der Roboter nicht gefahren ist).
 - **MAP-Elites:** erste Generation 100 zufällige Steuerfolgen; danach je Generation 100 Eltern **gleichverteilt aus den belegten Zellen**, Mutation wie im Genetischen Algorithmus der früheren Stücke (Gauß σ = 0.25 auf 15 % der Gene), Bewertung, und jedes Kind
   ersetzt den Elite seiner Zelle bei **strikt** höherer Qualität (oder in einer leeren Zelle); Kinder einer Generation werden der Reihe nach eingetragen.
 - **Vergleichsverfahren** (Zufallsprobieren, Novelty-Suche mit k = 15, Fitness-Suche) wählen nicht nach dem Archiv; ihr Archiv entsteht **nachträglich** aus allen bewerteten Fahrten (je Zelle die direkteste). Alle Verfahren haben dasselbe Budget (400 Generationen
@@ -112,7 +112,7 @@ Jede dieser Annahmen hebt ein Folgestück der Linie auf:
 
 ## Tests
 
-209 Tests, rund anderthalb Minuten: Labyrinth und Roboter (aus Stück 1), Direktheit, Zellen und Archivkennzahlen von Hand, das Eintragen ins Archiv, Suche (Reproduzierbarkeit je Verfahren, Zählung der Evaluationen, Kurven, gespeichertes Archiv in sich stimmig, wer das Ziel
+210 Tests, rund anderthalb Minuten: Labyrinth und Roboter (aus Stück 1), Direktheit, Zellen und Archivkennzahlen von Hand, das Eintragen ins Archiv, Suche (Reproduzierbarkeit je Verfahren, Zählung der Evaluationen, Kurven, gespeichertes Archiv in sich stimmig, wer das Ziel
 sieht), **Orakel** (Direktheit skalar, MAP-Elites als Ganzes gegen eine Wörterbuch-Neuimplementierung, nachträgliches Archiv des Zufallsprobierens, Restweg gegen SciPy), Auswertung und Vollständigkeit der vorgerechneten Datei (inklusive Neurechnung einzelner Läufe und eines Langlaufs,
 Wilson-, Fisher- und Mann-Whitney-Hilfen), Presets und Permalink, Diagramme (gesperrte Achsen, Fehlerbalken), AppTest-Rauchtests mit festem Würfel-Seed, der Smoke-Test der Portfolio-Vorlage, ein Quelltext-Test gegen Satz-Komma-Fehler und `test_claims.py` für jede Zahl dieser README.
 

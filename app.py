@@ -80,7 +80,7 @@ with st.expander("So funktioniert MAP-Elites, und was die Kennzahlen sagen", exp
     st.markdown(
         """
 - **Archivzellen:** Die Endposition wird in Blöcke der Kantenlänge **b = 1, 2 oder 4 Zellen** eingeteilt (465, 144 oder 36 Archivzellen mit freier Fläche auf Stufe 3). Je kleiner die Zellen, desto feiner das Repertoire.
-- **Qualität = Direktheit:** Luftlinie von Start zu Ende geteilt durch die gefahrene Weglänge, von 0 bis 1. 1 heißt: geradeaus gefahren; an einer Wand hängengeblieben oder im Kreis gefahren ist wenig.
+- **Qualität = Direktheit:** Luftlinie von Start zu Ende geteilt durch die gefahrene Weglänge, von 0 bis 1. 1 heißt: der gefahrene Weg ist so lang wie die Luftlinie; wer im Kreis oder hin und her fährt, bekommt wenig. Ein an der Wand blockierter Schritt verlängert den Weg nicht: Stehenbleiben senkt die Direktheit also nicht.
 - **MAP-Elites:** Zuerst 100 zufällige Fahrten. Danach in jeder Generation: 100 Eltern, **gleichverteilt aus den belegten Zellen**, mutieren (wie im Genetischen Algorithmus der früheren Stücke), und jedes Kind ersetzt den Elite seiner Zelle, wenn
   es dort mehr Direktheit hat (oder die Zelle leer war).
 - **Vergleichsverfahren:** Zufallsprobieren, Novelty-Suche und Fitness-Suche wählen nicht nach dem Archiv; ihr Archiv entsteht **nachträglich** aus allen bewerteten Fahrten (je Zelle die direkteste). So führen alle Verfahren bei gleichem Budget zu denselben Kennzahlen.
@@ -177,7 +177,7 @@ st.subheader("🔬 Was bringt das Archiv? Die Studie über 20 Läufe")
 study_b = st.select_slider("Zellgröße für die Kennzahlen", options=C.CELL_SIZES, value=C.DEFAULT_CELL, key="study_cell_select", format_func=lambda v: f"{v} × {v} Zellen")
 st.markdown(
     f"Je Fall und Verfahren {N} Läufe (Stufe 4 mit 300 Schritten: {NL}) mit unterschiedlichem Seed, jeweils {C.fmt_int(PRE['budget'])} Evaluationen ({C.STUDY_GENS} Generationen). Alle Kennzahlen gelten für das **Archiv der gewählten Zellgröße** "
-    f"({_total('l3', study_b)} Archivzellen mit freier Fläche auf Stufe 3, {_total('l4', study_b)} auf Stufe 4); bei den Vergleichsverfahren ist es das nachträgliche Archiv. **Erfolg:** irgendeine Fahrt endet höchstens {C.SUCCESS_RADIUS:g} Zellen vom Ziel."
+    f"({_total('l3', study_b)} Archivzellen mit freier Fläche auf Stufe 3, {_total('l4', study_b)} auf Stufe 4); bei den Vergleichsverfahren ist es das nachträgliche Archiv. **Erfolg:** irgendeine Fahrt endet weniger als {C.SUCCESS_RADIUS:g} Zellen vom Ziel."
 )
 col_e, col_f = st.columns(2)
 with col_e:
@@ -252,7 +252,7 @@ with st.expander("📐 Mathematische Formulierung"):
 **Archiv.** Zellgröße $c \in \{1, 2, 4\}$; Zelle von $g$: $z(g) = (\lfloor x_T/c\rfloor, \lfloor y_T/c\rfloor)$. Das Archiv $\mathcal{A}$ ordnet jeder belegten Zelle den Elite $g^\ast_z = \arg\max\{q(g) : z(g) = z\}$ unter allen bisher bewerteten $g$ zu. MAP-Elites:
 Eltern $\sim \mathrm{Gleichverteilung}$ über die belegten Zellen, Kind = Mutation (Gauß 0.25 auf 15 % der Gene), Eintrag der Kinder der Reihe nach, ein Kind ersetzt den Elite nur bei **strikt** größerem $q$.
 
-**Kennzahlen.** Abdeckung $= |\mathcal{A}|$; QD-Score $= \sum_{z \in \mathcal{A}} q(g^\ast_z)$; beste Direktheit $= \max_z q(g^\ast_z)$. Erfolg: $\lVert p_T - z_{\text{Ziel}}\rVert_2 < 2$. Das Archiv der Vergleichsverfahren ist dieselbe Definition über alle von ihnen bewerteten $g$.
+**Kennzahlen.** Abdeckung $= |\mathcal{A}|$; QD-Score $= \sum_{z \in \mathcal{A}} q(g^\ast_z)$; beste Direktheit $= \max_z q(g^\ast_z)$. Erfolg: $\lVert p_T - p_{\text{Ziel}}\rVert_2 < 2$. Das Archiv der Vergleichsverfahren ist dieselbe Definition über alle von ihnen bewerteten $g$.
 
 Implementiert in `me_search.py` (Qualität, Archiv, MAP-Elites, Kennzahlen), `me_maze.py` und `me_robot.py` (wie Stück 1).
         """

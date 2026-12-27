@@ -1,7 +1,7 @@
 """MAP-Elites und Vergleichsverfahren mit einem Archiv über dem Verhaltensraum.
 
 **Verhaltensraum:** die Endposition der Fahrt, in Blöcke der Kantenlänge `b` Zellen unterteilt (b = 1, 2 oder 4); ein Block heißt Archivzelle. **Qualität:** Direktheit der Fahrt = Luftlinie von Start zu Ende geteilt durch die
-gefahrene Weglänge (0 bis 1; 1 heißt: geradeaus gefahren, nie an einer Wand hängengeblieben, keine Umwege).
+gefahrene Weglänge (0 bis 1; 1 heißt: Weg so lang wie die Luftlinie, keine Umwege; blockierte Schritte vor einer Wand zählen nicht zum Weg).
 
 **MAP-Elites** (Mouret und Clune 2015): das Archiv hält je Zelle die Steuerfolge mit der höchsten Qualität. Erste Generation: zufällige Steuerfolgen. Danach in jeder Generation: `pop` Eltern gleichverteilt aus den belegten Zellen
 (jede belegte Zelle gleich wahrscheinlich), Mutation wie im Genetischen Algorithmus der früheren Stücke (Gauß σ = 0.25 auf 15 % der Gene), Bewertung, und jedes Kind ersetzt den Elite seiner Zelle, wenn es mehr Qualität hat
